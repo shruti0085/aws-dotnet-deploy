@@ -150,13 +150,23 @@ namespace AWS.Deploy.Common
     {
         public InvalidProjectPathException(string message, Exception? innerException = null) : base(message, innerException) { }
     }
-    
+
+    ///<summary>
     /// Throw if an invalid <see cref="UserDeploymentSettings"/> is used.
     /// </summary>
     [AWSDeploymentExpectedException]
     public class InvalidUserDeploymentSettingsException : Exception
     {
         public InvalidUserDeploymentSettingsException(string message, Exception? innerException = null) : base(message, innerException) { }
+    }
+
+    /// <summary>
+    /// Exception throw if a failure occured while trying to update the deployment manifest file.
+    /// </summary>
+    [AWSDeploymentExpectedException]
+    public class FailedToUpdateDeploymentManifestFileException : Exception
+    {
+        public FailedToUpdateDeploymentManifestFileException(string message, Exception? innerException = null) : base(message, innerException) { }
     }
 
     /// <summary>

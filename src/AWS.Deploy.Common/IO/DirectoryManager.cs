@@ -16,6 +16,7 @@ namespace AWS.Deploy.Common.IO
         bool IsEmpty(string path);
         bool ExistsInsideDirectory(string parentDirectoryPath, string childPath);
         void Delete(string path, bool recursive = false);
+        string GetRelativePath(string referenceFullPath, string targetFullPath);
     }
 
     public class DirectoryManager : IDirectoryManager
@@ -88,6 +89,19 @@ namespace AWS.Deploy.Common.IO
             catch (Exception ex)
             {
                 throw new FailedToDeleteDirectoryException($"Failed to delete the directory at the specified path - {path}", ex);
+            }
+        }
+
+        public string GetRelativePath(string referenceFullPath, string targetFullPath)
+        {
+            try
+            {
+               return Path.GetRelativePath(referenceFullPath, targetFullPath);
+            }
+            catch (Exception ex)
+            {
+                throw new FailedToFindRelativePathException("Failed to find a relative path " +
+                    $"from '{referenceFullPath}' to '{targetFullPath}'", ex);
             }
         }
     }

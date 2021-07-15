@@ -51,4 +51,13 @@ namespace AWS.Deploy.Common.IO
     {
         public FailedToDeleteDirectoryException(string message, Exception? innerException = null) : base(message, innerException) { }
     }
+
+    /// <summary>
+    /// Throw if failed to find a relative path.
+    /// </summary>
+    [AWSDeploymentExpectedException]
+    public class FailedToFindRelativePathException : Exception
+    {
+        public FailedToFindRelativePathException(string message, Exception? innerException = null) : base(message, innerException) { }
+    }
 }

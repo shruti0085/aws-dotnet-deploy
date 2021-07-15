@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using AWS.Deploy.Common;
 using AWS.Deploy.Common.IO;
 using AWS.Deploy.Common.Recipes;
+using AWS.Deploy.Common.DeploymentManifest;
 using AWS.Deploy.Orchestration;
 using AWS.Deploy.Orchestration.Utilities;
 using AWS.Deploy.Recipes;
@@ -98,9 +99,12 @@ namespace AWS.Deploy.CLI.Commands
             await _cdkProjectHandler.CreateCdkProjectForDeployment(selectedRecommendation, _session, saveCdkDirectoryPath);
             await GenerateDeploymentRecipeSnapShot(selectedRecommendation, saveCdkDirectoryPath, projectDisplayName);
 
-            var saveCdkDirectoryInfo = _directoryManager.GetDirectoryInfo(saveCdkDirectoryPath);
+            var saveCdkDirectoryFullPath = _directoryManager.GetDirectoryInfo(saveCdkDirectoryPath).FullName;
             _toolInteractiveService.WriteLine();
-            _toolInteractiveService.WriteLine($"The CDK deployment project is saved at: {saveCdkDirectoryInfo.FullName}");
+            _toolInteractiveService.WriteLine($"The CDK deployment project is saved at: {saveCdkDirectoryFullPath}");
+
+            var deploymentManifestDriver = new DeploymentManifestDriver(_targetApplicationFullPath, saveCdkDirectoryFullPath);
+            await deploymentManifestDriver.UpdateDeploymentManifestFile();
         }
 
         /// <summary>
